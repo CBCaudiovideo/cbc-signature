@@ -19,11 +19,15 @@ var CBC_CONFIG = {
     // "mike@cbcspringhill.org": { title: "Senior Pastor" },
     // "info@cbcspringhill.org": { name: "Jasmin Smith", title: "Office Administrator" },
   },
- // Use "full" or "compact" for replies and forwards. Compact leaves out the logo and icons.
+
+  
+  // Use "full" or "compact" for replies and forwards. Compact leaves out the logo and icons.
   replyStyle: "full",
 
   church: "Community Baptist Church",
-  address: "5001 Port Royal Road, Spring Hill, TN 37174",
+  // Short text shown in the signature; clicking it opens directions to the full address.
+  addressDisplay: "5001 Port Royal Rd.",
+  addressLink: "https://www.google.com/maps/dir/?api=1&destination=5001+Port+Royal+Road%2C+Spring+Hill%2C+TN+37174",
   phoneDisplay: "(931) 451-1001", // keep "451-1001" in here: the mail flow rule looks for it
   phoneTel: "+19314511001",
   website: "https://www.cbcspringhill.org",
@@ -52,7 +56,7 @@ function cbcBuildSignature(name, email, title, compact) {
   lines.push('<span style="font-size:15px;font-weight:bold;color:#222222;">' + cbcEscape(name) + "</span>");
   if (title) lines.push('<span style="color:#666666;">' + cbcEscape(title) + "</span>");
   lines.push('<span style="font-weight:bold;">' + cbcEscape(c.church) + "</span>");
-  if (!compact) lines.push(cbcEscape(c.address));
+  if (!compact) lines.push('<a href="' + c.addressLink + '" target="_blank" style="color:#333333;text-decoration:none;">' + cbcEscape(c.addressDisplay) + "</a>");
   lines.push('Office: <a href="tel:' + c.phoneTel + '" style="color:#333333;text-decoration:none;">' + cbcEscape(c.phoneDisplay) + "</a>");
   if (email) lines.push('<a href="mailto:' + cbcEscape(email) + '" style="color:#333333;text-decoration:none;">' + cbcEscape(email) + "</a>");
 
