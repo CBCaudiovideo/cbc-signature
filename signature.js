@@ -27,7 +27,7 @@ var CBC_CONFIG = {
   phoneDisplay: "(931) 451-1001", // keep "451-1001" in here: the mail flow rule looks for it
   phoneTel: "+19314511001",
   website: "https://www.cbcspringhill.org",
-  logo: "https://www.cbcspringhill.org/wp-content/uploads/2025/08/Logo.png",
+  logo: "https://www.cbcspringhill.org/wp-content/uploads/2025/08/Signature_Logo.png",
   icons: [
     { alt: "Website", href: "https://www.cbcspringhill.org", src: "https://www.cbcspringhill.org/wp-content/uploads/2025/08/Signature_Web.png" },
     { alt: "Facebook", href: "https://www.facebook.com/CBCSpringHill", src: "https://www.cbcspringhill.org/wp-content/uploads/2025/08/Signature_Facebook.png" },
