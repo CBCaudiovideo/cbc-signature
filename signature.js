@@ -19,8 +19,7 @@ var CBC_CONFIG = {
     // "mike@cbcspringhill.org": { title: "Senior Pastor" },
     // "info@cbcspringhill.org": { name: "Jasmin Smith", title: "Office Administrator" },
   },
-
-  // Use "full" or "compact" for replies and forwards. Compact leaves out the logo and icons.
+ // Use "full" or "compact" for replies and forwards. Compact leaves out the logo and icons.
   replyStyle: "full",
 
   church: "Community Baptist Church",
@@ -62,12 +61,13 @@ function cbcBuildSignature(name, email, title, compact) {
       '<tr><td style="border-top:1px solid #cccccc;padding-top:10px;line-height:18px;">' + lines.join("<br>") + "</td></tr></table>";
   }
 
+  // Icons sit on one line as plain linked images (no inner table), which Outlook keeps.
   var icons = "";
   for (var i = 0; i < c.icons.length; i++) {
     var ic = c.icons[i];
-    var pad = i < c.icons.length - 1 ? "padding-right:6px;" : "";
-    icons += '<td style="' + pad + '"><a href="' + ic.href + '" target="_blank"><img src="' + ic.src +
-      '" width="24" height="24" alt="' + ic.alt + '" style="display:block;border:0;"></a></td>';
+    icons += '<a href="' + ic.href + '" target="_blank" style="text-decoration:none;"><img src="' + ic.src +
+      '" width="24" height="24" alt="' + ic.alt + '" style="width:24px;height:24px;border:0;vertical-align:middle;"></a>';
+    if (i < c.icons.length - 1) icons += "&nbsp;&nbsp;";
   }
 
   return '<table cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;' + font + '">' +
@@ -77,8 +77,7 @@ function cbcBuildSignature(name, email, title, compact) {
     '<a href="' + c.website + '" target="_blank"><img src="' + c.logo + '" width="140" alt="' + cbcEscape(c.church) +
     '" style="display:block;border:0;width:140px;height:auto;"></a></td>' +
     '<td valign="top" style="padding-left:16px;line-height:18px;">' + lines.join("<br>") +
-    '<table cellpadding="0" cellspacing="0" border="0"><tr><td style="padding-top:8px;"></td></tr></table>' +
-    '<table cellpadding="0" cellspacing="0" border="0"><tr>' + icons + "</tr></table>" +
+    '<br><div style="padding-top:6px;line-height:24px;">' + icons + "</div>" +
     "</td></tr></table>";
 }
 
