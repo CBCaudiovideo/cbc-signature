@@ -20,8 +20,8 @@ var CBC_CONFIG = {
   //                       name under it. Email stays the shared address; no cell number.
   //               false = show only the mailbox name (good for prayer requests, finance).
   sharedMailboxes: {
-    "info@cbcspringhill.org":  { name: "CBC Office", title: "", showSender: true },
-    "automation@cbcspringhill.org":  { name: "CBC Automation",   title: "", showSender: true },
+    "info@cbcspringhill.org":  { name: "CBC Office", title: "CBC Office", showSender: true },
+    "automation@cbcspringhill.org":  { name: "CBC Automation",   title: "CBC Automation", showSender: true },
   },
 
   // Use "full" or "compact" for replies and forwards. Compact leaves out the logo and icons.
